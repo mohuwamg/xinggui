@@ -36,20 +36,16 @@ jobs:
           else
             version="build-${GITHUB_RUN_NUMBER}"
           fi
-          package="dist/星轨-${version}.zip"
-          package_root="$RUNNER_TEMP/XingGui-${version}"
-          mkdir -p "$package_root"
-          ditto "dist/星轨.app" "$package_root/星轨.app"
-          ditto "dist/星轨.saver" "$package_root/星轨.saver"
+          package="dist/星轨-${version}.saver.zip"
           ditto -c -k --sequesterRsrc --keepParent \
-            "$package_root" "$package"
+            "dist/星轨.saver" "$package"
           echo "PACKAGE_VERSION=$version" >> "$GITHUB_ENV"
           echo "PACKAGE_PATH=$package" >> "$GITHUB_ENV"
 
       - name: Upload package artifact
         uses: actions/upload-artifact@v4
         with:
-          name: XingGui-${{ env.PACKAGE_VERSION }}
+          name: XingGui-saver-${{ env.PACKAGE_VERSION }}
           path: ${{ env.PACKAGE_PATH }}
           if-no-files-found: error
 
