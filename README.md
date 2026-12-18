@@ -56,10 +56,6 @@
 
 双击 `build.command` 也可构建。它会重新生成 `dist` 中的应用和屏保，以及 `build` 中的图标和预览工具。发布给其他 Mac 前应单独处理发行签名和公证。源码和插画均包含在项目中。
 
-## GitHub Actions 自动打包
-
-`.github/workflows/package.yml` 会在 `main` 分支推送、Pull Request 和手动运行时构建并上传 ZIP 构件。推送形如 `v1.4.0` 的 Tag 时，还会自动创建 GitHub Release，并附上包含 `星轨.app` 和 `星轨.saver` 的压缩包。工作流使用 macOS Runner 和临时签名，正式发布前仍需按发行要求处理签名与公证。
-
 | 文件 | 用途 |
 | --- | --- |
 | `Sources/Core/ClockTime.swift` | 中文数字、日历和时区 |
@@ -77,20 +73,3 @@
 
 修改图案可替换 `Resources/Twilight.png`，同时在 `NightSky.swift` 中按原画像素更新 `size` 和 `hand`。坐标原点在左下。修改后重新构建，退出旧应用后打开新版本。若已安装屏保，需要再安装更新的屏保。
 
-## 重新导出预览
-
-构建后的 `build/Render` 与应用使用同一套渲染逻辑。示例视频选取跨分钟的固定时间段，应用和屏保实时读取系统时间。
-
-```sh
-build/Render 1600 1000 Preview/XingGui.png
-XINGGUI_STYLE=digital build/Render 1600 1000 Preview/Digital.png
-XINGGUI_STYLE=sky build/Render 1600 1000 Preview/Sky.png
-mkdir -p build/flip-frames
-XINGGUI_STYLE=digital build/Render 1920 1080 build/flip-frames 180 30
-ffmpeg -framerate 30 -i 'build/flip-frames/%05d.png' -frames:v 180 -c:v libx264 -pix_fmt yuv420p -crf 16 -movflags +faststart Preview/Digital.mp4
-mkdir -p build/frames
-build/Render 1600 1000 build/frames 192 24
-ffmpeg -framerate 24 -i 'build/frames/%05d.png' -c:v libx264 -pix_fmt yuv420p -crf 16 -movflags +faststart Preview/XingGui.mp4
-```
-
-视频合成需要 FFmpeg。翻页视频使用离屏 Metal 渲染，保留实际运行时的透视、阴影和回弹。
