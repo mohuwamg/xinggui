@@ -1,0 +1,10 @@
+# 星轨 · 暮色海岸
+
+背景为内置 imagegen 生成的原创插画，项目使用 Resources/Twilight.png。时钟与动画由 Swift 在运行时绘制。
+
+## 生成提示词
+
+Use case: stylized-concept
+Asset type: clean panoramic 16:10 wallpaper background illustration, highest detail, request 3200x2000 landscape.
+Create a new cinematic anime twilight sky inspired by the reference's scenery only. The illustration fills the entire frame edge to edge. There must be ZERO text, graphics, numbers, clock, dial, watermark, logo, interface, border or desktop icons anywhere. A spectacular tender fade from midnight ink navy filled with fine luminous pinprick stars at top, through rich deep indigo and dusky violet across the middle, thin rose streaks and coral cumulus cloud banks near the bottom, salmon and amber sunlight low at the flat sea horizon at 92% height. A tiny sliver of warm setting sun at 44% width just above the horizon and its soft narrow reflection. Stars fairly sparse in the middle, high delicate detail towards the edges. Keep the entire left 70 percent an open, smooth, luminous but dark gradient of twilight sky, no major clouds there until the bottom 20 percent. No moon or planets. 
+At lower right only, place an original slender young adult woman viewed full body, side profile facing LEFT, standing on the tip of a tiny dark grassy cliff, a soft amber light shining from the palm of her outstretched left hand. Her head is at x=82% of the frame and y=58%, feet at y=94%. Her long dark chestnut hair streams far to the right in exquisite fine windblown ribbons with gold rim light. She wears a sleeveless dark plum bodice, flowing layered pale lavender skirt to her knees, boots, a floating ribbon of starlight gently loops around her in a delicate arc and dissolves into sparkles. Silhouette distinct against pink and apricot sky. Restrained, poetic, art-directed Japanese theatrical animation still, beautiful detailed hand painted background, fine ink lines, celestial atmosphere. The figure, cliff and ribbon must remain confined to the rightmost 28 percent. Keep the sky dominant, no other people or objects. No meteor streaks, no constellations, those will be added in code.

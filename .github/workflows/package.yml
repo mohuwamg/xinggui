@@ -1,0 +1,63 @@
+name: Build and package
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - 'v*'
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-14
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Build app and screen saver
+        run: ./build.command
+
+      - name: Run tests
+        run: ./Tests/run.sh
+
+      - name: Package distributable
+        shell: zsh
+        run: |
+          if [[ "$GITHUB_REF_TYPE" == "tag" ]]; then
+            version="${GITHUB_REF_NAME#v}"
+          else
+            version="build-${GITHUB_RUN_NUMBER}"
+          fi
+          package="dist/星轨-${version}.zip"
+          package_root="$RUNNER_TEMP/XingGui-${version}"
+          mkdir -p "$package_root"
+          ditto "dist/星轨.app" "$package_root/星轨.app"
+          ditto "dist/星轨.saver" "$package_root/星轨.saver"
+          ditto -c -k --sequesterRsrc --keepParent \
+            "$package_root" "$package"
+          echo "PACKAGE_VERSION=$version" >> "$GITHUB_ENV"
+          echo "PACKAGE_PATH=$package" >> "$GITHUB_ENV"
+
+      - name: Upload package artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: XingGui-${{ env.PACKAGE_VERSION }}
+          path: ${{ env.PACKAGE_PATH }}
+          if-no-files-found: error
+
+      - name: Create GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" "$PACKAGE_PATH" \
+            --title "星轨 $PACKAGE_VERSION" \
+            --generate-notes

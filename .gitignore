@@ -1,0 +1,13 @@
+/build/
+/dist/
+.DS_Store
+*.xcuserstate
+xcuserdata/
+
+# Local Xcode and Swift Package Manager state
+.build/
+DerivedData/
+*.zip
+
+!/Tests/
+!/Tests/**
