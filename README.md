@@ -56,6 +56,10 @@
 
 双击 `build.command` 也可构建。它会重新生成 `dist` 中的应用和屏保，以及 `build` 中的图标和预览工具。发布给其他 Mac 前应单独处理发行签名和公证。源码和插画均包含在项目中。
 
+## GitHub Actions 自动打包
+
+`.github/workflows/package.yml` 会在 `main` 分支推送、Pull Request 和手动运行时构建并上传 ZIP 构件。推送形如 `v1.4.0` 的 Tag 时，还会自动创建 GitHub Release，并附上包含 `星轨.app` 和 `星轨.saver` 的压缩包。工作流使用 macOS Runner 和临时签名，正式发布前仍需按发行要求处理签名与公证。
+
 | 文件 | 用途 |
 | --- | --- |
 | `Sources/Core/ClockTime.swift` | 中文数字、日历和时区 |
